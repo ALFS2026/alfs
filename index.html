@@ -271,15 +271,63 @@
     margin-bottom: 14px;
     font-weight: 500;
   }
-  .allergen-grid { display: flex; flex-direction: column; gap: 20px; margin-bottom: 28px; }
-  .allergen-group-label {
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--text-muted);
-    margin-bottom: 10px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
+  .allergen-grid { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+  .allergen-group-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.15s;
   }
+  .allergen-group-header:hover { border-color: var(--primary); }
+  .allergen-group-header.has-selected {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+  .allergen-group-header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .allergen-group-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    letter-spacing: -0.2px;
+  }
+  .allergen-group-count {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .allergen-group-selected {
+    font-size: 12px;
+    color: var(--primary);
+    font-weight: 700;
+    padding: 3px 9px;
+    background: white;
+    border-radius: 10px;
+  }
+  .allergen-group-toggle {
+    color: var(--text-muted);
+    font-size: 12px;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+  .allergen-group-header.expanded .allergen-group-toggle {
+    transform: rotate(180deg);
+  }
+  .allergen-chips-wrap {
+    display: none;
+    padding: 12px 4px 4px;
+  }
+  .allergen-chips-wrap.expanded { display: block; }
   .allergen-chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .allergen-chip {
     display: inline-flex;
@@ -821,7 +869,7 @@
       <p class="highlight">"분명, 나처럼<br>성분표를 읽어 내려가는 사람이<br>또 있을 거야."</p>
       <p>그래서 그동안 직접 먹어보며 찾아낸<br class="mobile-br"> '알러지프리 식품'들을 한곳에 모으기로 했습니다.</p>
       <p>알프스(ALFS)는 그렇게 시작되었어요.</p>
-      <p>알러지 성분을 체크하면,<br class="mobile-br"> 그 성분이 없는 제품만 보여주는 작은 지도.</p>
+      <p>알러지 성분을 체크하면,<br class="mobile-br"> 그 성분이 없는 제품만 보여주는 나만의 지도.</p>
       <p>알프스가 당신의 식탁에 작은 도움이 되길 바랍니다.</p>
       <p class="story-sign">— 알프스 운영자</p>
     </div>
@@ -919,8 +967,8 @@
     </div>
 
     <!-- 블로그 글 섹션 -->
-    <h3 class="blog-section-title">알프스 운영자의 알러지프리 생활 기록</h3>
-    <p class="blog-section-sub">직접 받은 검사 후기와 매일의 식단 이야기</p>
+    <h3 class="blog-section-title">알러지프리 생활 기록</h3>
+    <p class="blog-section-sub">참고하면 좋은 블로그 글 모음</p>
 
     <div class="blog-grid">
       <a href="https://blog.naver.com/yousomsatang0426/224049770079" class="blog-card" target="_blank" rel="noopener noreferrer">
@@ -966,11 +1014,12 @@
         <h4>문의</h4>
         <p><a href="mailto:alfs.co.kr@gmail.com?subject=[알프스]%20제품%20추가%20요청">제품 추가 요청</a></p>
         <p><a href="mailto:alfs.co.kr@gmail.com?subject=[알프스]%20정보%20수정%20제보">정보 수정 제보</a></p>
+        <p><a href="mailto:alfs.co.kr@gmail.com?subject=[알프스]%20제휴·비즈니스%20문의">제휴·비즈니스 문의</a></p>
         <p style="margin-top:10px; font-size:12px; opacity:0.75;">E-mail : alfs.co.kr@gmail.com</p>
       </div>
     </div>
     <div class="copyright">
-      © 2026 ALFS. 알프스는 모든 제품의 최신 성분과 알러지 정보를 보장하지 않습니다.<br>구매 전 반드시 실제 제품의 성분표를 다시 한번 확인해주세요.
+      © 2026 ALFS. 알프스는 모든 제품의 최신 성분과<br class="mobile-br"> 알러지 정보를 보장하지 않습니다.<br>구매 전 반드시 실제 제품의 성분표를 다시 한번 확인해주세요.
     </div>
   </div>
 </footer>
@@ -1040,37 +1089,37 @@
 
     // ===== 음료·대체유 (14) =====
     { id:5, name:"아몬드브리즈 오리지널", searchName:"매일유업 아몬드브리즈 오리지널", brand:"매일유업", category:"음료·대체유", emoji:"🥛", imageUrl:"almond-breeze-original.png",
-      ingredients:"아몬드액 95%(아몬드고형분 2.1% 이상, 미국 캘리포니아산), 설탕, 정제수, 식염(국산), 영양강화제3종, 산도조절제, 유화제, 젤란검, 향료",
-      allergens:["아몬드"], crossContamination:["우유","대두","땅콩","밀","글루텐","계란 흰자","계란 노른자","토마토","복숭아","호두","닭고기"],
-      desc:"우유 대체 · 캘리포니아산 아몬드 95%" },
+      ingredients:"아몬드액 95%(아몬드고형분 2.1%, 아몬드:미국 캘리포니아산), 설탕, 정제수, 식염(함수:국산, 천일염:호주산), 영양강화제 3종, 산도조절제, 해바라기레시틴, 젤란검, 향료",
+      allergens:["아몬드","해바라기씨"], crossContamination:["우유","대두","땅콩","밀","글루텐","계란 흰자","계란 노른자","토마토","복숭아","호두"],
+      desc:"우유 대체 · 캘리포니아산 아몬드 95% · 45kcal/190mL" },
     { id:27, name:"아몬드브리즈 초콜릿 제로슈거", searchName:"매일유업 아몬드브리즈 초콜릿 제로슈거", brand:"매일유업", category:"음료·대체유", emoji:"🍫", imageUrl:"almond-breeze-chocolate.png",
-      ingredients:"아몬드액 95%, 코코아분말 1.4%, 정제수, 감미료(수크랄로스 등), 정제소금, 산도조절제, 유화제, 젤란검, 향료",
-      allergens:["아몬드","카카오"], crossContamination:["우유","대두","땅콩","밀","글루텐","계란 흰자","계란 노른자","토마토","복숭아","호두","닭고기"],
-      desc:"우유 대체 · 제로슈거 · 초콜릿 풍미" },
+      ingredients:"아몬드액 95%(아몬드고형분 2.1%, 아몬드:미국 캘리포니아산), 정제수, 코코아분말(말레이시아산), 알룰로오스, 식염(함수:국산, 천일염:호주산), 영양강화제 2종, 해바라기레시틴, 젤란검, 스테비올배당체(감미료), 향료 2종",
+      allergens:["아몬드","카카오","해바라기씨"], crossContamination:["우유","대두","땅콩","밀","글루텐","계란 흰자","계란 노른자","토마토","복숭아","호두"],
+      desc:"우유 대체 · 제로슈거 · 초콜릿 풍미 · 40kcal/190mL" },
     { id:28, name:"아몬드브리즈 언스위트", searchName:"매일유업 아몬드브리즈 언스위트", brand:"매일유업", category:"음료·대체유", emoji:"🥛", imageUrl:"almond-breeze-unsweetened.png",
-      ingredients:"아몬드액 95%(100% 캘리포니아산 프리미엄 아몬드, 아몬드고형분 2.1% 이상), 정제수, 식염, 영양강화제, 산도조절제, 유화제, 젤란검",
-      allergens:["아몬드"], crossContamination:["우유","대두","땅콩","밀","글루텐","계란 흰자","계란 노른자","토마토","복숭아","호두","닭고기"],
-      desc:"우유 대체 · 설탕 無 · 100% 캘리포니아산 아몬드" },
+      ingredients:"아몬드액 95%(아몬드고형분 2.1%, 아몬드:미국 캘리포니아산), 정제수, 식염(함수:국산, 천일염:호주산), 영양강화제 3종, 산도조절제, 해바라기레시틴, 젤란검, 향료",
+      allergens:["아몬드","해바라기씨"], crossContamination:["우유","대두","땅콩","밀","글루텐","계란 흰자","계란 노른자","토마토","복숭아","호두"],
+      desc:"우유 대체 · 설탕 無 · 당 0g · 30kcal/190mL" },
     { id:29, name:"아몬드브리즈 커피 제로슈거", searchName:"매일유업 아몬드브리즈 커피 제로슈거", brand:"매일유업", category:"음료·대체유", emoji:"☕", imageUrl:"almond-breeze-coffee.png",
-      ingredients:"아몬드액 85%, 브라질 커피추출액 0.7%, 커피파우더 0.3%, 정제수, 감미료, 카페인 함유(총 카페인 50mg), 산도조절제, 유화제, 향료",
-      allergens:["아몬드","커피"], crossContamination:["우유","대두","땅콩","밀","글루텐","계란 흰자","계란 노른자","토마토","복숭아","호두","닭고기"],
-      desc:"우유 대체 · 제로슈거 · 브라질 커피 · 카페인 50mg" },
+      ingredients:"아몬드액 85%(아몬드고형분 2.0%, 아몬드:미국 캘리포니아산), 정제수, 브라질커피추출액(브라질산), 커피파우더(커피원두:베트남산), 영양강화제 2종, 산도조절제, 식염, 해바라기레시틴, 젤란검, 스테비올배당체(감미료), 향료 3종",
+      allergens:["아몬드","커피","해바라기씨"], crossContamination:["우유","대두","땅콩","밀","글루텐","계란 흰자","계란 노른자","토마토","복숭아","호두"],
+      desc:"우유 대체 · 제로슈거 · 브라질 커피 · 30kcal/190mL · 카페인 민감자 주의" },
     { id:30, name:"어메이징 오트 오리지널", searchName:"매일유업 어메이징 오트 오리지널", brand:"매일유업", category:"음료·대체유", emoji:"🌾", imageUrl:"amazing-oat-original.png",
-      ingredients:"귀리추출액(귀리 12.6%, 핀란드산), 정제수, 설탕, 유채유, 정제소금, 산도조절제, 안정제",
-      allergens:["귀리","글루텐"], crossContamination:["밀","우유","대두"],
-      desc:"VEGAN · 핀란드산 귀리 · 우유 대체" },
+      ingredients:"정제수, 오트 12.6%(핀란드산), 프락토올리고당, 고올레산해바라기유(외국산: 스페인, 아르헨티나, 우크라이나 등), 영양강화제, 식염(국산), 산도조절제, 유화제",
+      allergens:["귀리","글루텐","해바라기씨"], crossContamination:["우유","대두","땅콩","밀","계란 흰자","계란 노른자","토마토","복숭아","호두"],
+      desc:"VEGAN · 핀란드산 오트 12.6% · 95kcal/190mL" },
     { id:31, name:"어메이징 오트 바리스타", searchName:"매일유업 어메이징 오트 바리스타", brand:"매일유업", category:"음료·대체유", emoji:"☕", imageUrl:"amazing-oat-barista.png",
-      ingredients:"귀리추출액(귀리 11%, 핀란드산), 유채유, 정제수, 설탕, 산도조절제, 안정제",
-      allergens:["귀리","글루텐"], crossContamination:["밀","우유","대두"],
-      desc:"VEGAN · 핀란드산 귀리 · 라떼 거품용 (바리스타용)" },
+      ingredients:"정제수, 오트 11%(핀란드산), 프락토올리고당, 채종유(호주산), 폴리덱스트로스, 영양강화제, 산도조절제, 식염(국산), 유화제",
+      allergens:["귀리","글루텐"], crossContamination:["우유","대두","땅콩","밀","계란 흰자","계란 노른자","토마토","복숭아","호두"],
+      desc:"VEGAN · 핀란드산 오트 11% · 950mL · 라떼·거품용 (바리스타용)" },
     { id:32, name:"어메이징 오트 언스위트", searchName:"매일유업 어메이징 오트 언스위트", brand:"매일유업", category:"음료·대체유", emoji:"🌾", imageUrl:"amazing-oat-unsweetened.png",
-      ingredients:"귀리추출액(귀리 12.6%, 핀란드산), 정제수, 유채유, 정제소금",
-      allergens:["귀리","글루텐"], crossContamination:["밀","우유","대두"],
-      desc:"VEGAN · 설탕 無 · 핀란드산 귀리" },
+      ingredients:"정제수, 오트 12.6%(핀란드산), 영양강화제, 고올레산해바라기유(외국산: 스페인, 아르헨티나, 우크라이나 등), 식염(국산), 산도조절제, 유화제",
+      allergens:["귀리","글루텐","해바라기씨"], crossContamination:["우유","대두","땅콩","밀","계란 흰자","계란 노른자","토마토","복숭아","호두"],
+      desc:"VEGAN · 설탕 無 · 핀란드산 오트 12.6% · 80kcal/190mL" },
     { id:33, name:"어메이징 오트 말차", searchName:"매일유업 어메이징 오트 말차", brand:"매일유업", category:"음료·대체유", emoji:"🍵", imageUrl:"amazing-oat-matcha.png",
-      ingredients:"귀리추출액(귀리 8%, 핀란드산), 정제수, 설탕, 유채유, 녹차가루 0.6%, 말차 0.2%, 카페인 함유(총 카페인 40mg)",
-      allergens:["귀리","글루텐","녹차"], crossContamination:["밀","우유","대두"],
-      desc:"VEGAN · 저당 · 핀란드산 귀리 · 말차 · 카페인 40mg" },
+      ingredients:"정제수, 오트 8%(핀란드산), 이소말토올리고당, 고올레산해바라기유(외국산: 스페인, 아르헨티나, 우크라이나 등), 유기농말차 0.2%(국산), 녹차가루(국산), 클로렐라, 알룰로스, 영양강화제, 식염, 산도조절제, 향료 3종, 해바라기레시틴, 젤란검, 스테비올배당체(감미료)",
+      allergens:["귀리","글루텐","녹차","해바라기씨"], crossContamination:["우유","대두","땅콩","밀","계란 흰자","계란 노른자","토마토","복숭아","호두"],
+      desc:"VEGAN · 핀란드산 오트 8% · 유기농말차 · 100kcal/190mL · 카페인 민감자 주의" },
     { id:6, name:"Sheese 비건 치즈 체다 플레이버", searchName:"Sheese 비건치즈 체다 그레이티드", brand:"Bute Island Foods", category:"유제품 대체", emoji:"🧀", imageUrl:"sheese-cheddar-grated.png",
       ingredients:"정제수, 코코넛오일 24%, 감자전분, 변성 옥수수전분, 효모추출물, 저나트륨 소금, 카라기난, 향료, 인산칼슘, 염화칼슘, 착색료(베타카로틴)",
       allergens:["옥수수","효모"], crossContamination:["귀리","글루텐"],
@@ -1136,13 +1185,17 @@
       allergens:["옥수수","양파","해바라기씨","녹차"], crossContamination:["계란 흰자","계란 노른자","우유","대두","밀","글루텐","땅콩","토마토"],
       desc:"비건 FRIENDLY · 계란·우유 無 · 옥수수 베이스 · 녹차·바닐라 풍미" },
     { id:11, name:"쌀로칩 들기름 김맛", searchName:"쌀로칩 들기름김맛", brand:"롯데웰푸드", category:"과자·간식", emoji:"🍘", imageUrl:"lotte-ssalochip-perilla-seaweed.png",
-      ingredients:"미분(쌀 외국산), 혼합식용유(팔올레인유, 해바라기유, 올레오레진로즈메리), 들기름김맛시즈닝(들기름, 김가루, 정제소금), 변성전분, 감자전분, 설탕, 팔올레인유, 트레할로스, 분말셀룰로스, 정제소금, 복합조미식품, 곡류가공품, 비타민C, 비타민E (대두 함유)",
-      allergens:["쌀","대두"], crossContamination:["계란 흰자","계란 노른자","우유","메밀","땅콩","밀","글루텐","고등어","게","새우","돼지고기","복숭아","토마토","호두","닭고기","쇠고기","오징어","조개","잣"],
-      desc:"쌀 베이스 · 들기름·김 풍미 · ⚠️ 대두 함유" },
+      ingredients:"미분(쌀/외국산:정부공급쌀), 혼합식용유{팜올레인유(말레이시아산), 해바라기유(외국산), 올레오레진로즈메리, d-α-토코페롤}, 들기름김맛시즈닝[들기름김풍미베이스{정제소금(해수/국산), 들기름(들깨/외국산)}, 김맛시즈닝-L{김맛베이스(정제소금, 김가루/국산)}], 변성전분, 감자전분, 설탕, 팜올레인유, 트레할로스, 분말셀룰로스, 정제소금, 복합조미식품, 곡류가공품, 5'-리보뉴클레오티드이나트륨, 비타민C, 비타민E (대두 함유)",
+      allergens:["쌀","대두","해바라기씨"], crossContamination:["계란 흰자","계란 노른자","우유","메밀","땅콩","밀","글루텐","고등어","게","새우","돼지고기","복숭아","토마토","호두","닭고기","쇠고기","오징어","조개","잣"],
+      desc:"쌀 베이스 · 들기름·김 풍미 · 해바라기유 함유 · ⚠️ 대두 함유" },
     { id:12, name:"코코팝스", searchName:"켈로그 코코팝스", brand:"켈로그", category:"과자·간식", emoji:"🥣", imageUrl:"kelloggs-cocopops.png",
-      ingredients:"뻐로드라이스(쌀 외국산, 설탕, 정제소금, 맥아엑기스, 비타민B2/B6/A/엽산 등), 설탕, 코코아분말(말레이시아산), 혼합제제(비타민C, L-아스코르브산나트륨, 바이오틴, 비타민D3), 글리세린 (대두 함유)",
-      allergens:["쌀","카카오","대두","보리","글루텐"], crossContamination:[],
-      desc:"쌀 베이스 · 밀 無 · ⚠️ 보리 맥아 함유 (글루텐 있음) · 대두 함유" },
+      ingredients:"범프드라이스[쌀(외국산), 설탕, 정제소금(국내산), 맥아엑기스, 혼합제제1(dl-α-토코페릴아세테이트, 나이아신아미드, 비타민B2, 비타민B6염산염, 엽산), 혼합제제2(환원철, 산화아연)], 설탕, 코코아분말(말레이시아산), 혼합제제3(비타민C, L-아스코르브산나트륨, 비타민B1염산염, 비타민A, 비타민D3), 혼합제제4[d-토코페롤(혼합형), 글리세린, 폴리글리세린지방산에스테르] (대두 함유)",
+      allergens:["쌀","카카오","대두","보리","글루텐"], crossContamination:["밀","우유","아몬드","쇠고기"],
+      desc:"쌀 63% · 코코아 5.1% · 밀 無 · ⚠️ 보리 맥아 함유 (글루텐 있음) · 대두 함유" },
+    { id:41, name:"부샤드 다크초콜릿 72%", searchName:"부샤드 다크초콜릿 72% Bouchard Dark Chocolate Napolitains", brand:"Bouchard · 벨기에 (매크로통상 수입)", category:"과자·간식", emoji:"🍫", imageUrl:"bouchard-dark-chocolate.png",
+      ingredients:"코코아매스, 설탕, 저지방코코아파우더, 레시틴(대두)",
+      allergens:["카카오","대두"], crossContamination:["계란 흰자","계란 노른자","우유","아몬드","밀","글루텐"],
+      desc:"벨기에산 프리미엄 다크초콜릿 · 코코아 72% · 우유 無 · ⚠️ 대두 레시틴 함유" },
 
     // ===== 가공육 (1) =====
     { id:13, name:"주부9단 두툼 프랑크 소시지", searchName:"목우촌 주부9단 두툼 프랑크 소시지", brand:"목우촌", category:"가공육", emoji:"🌭", imageUrl:"moguchon-dootoom-frank.png",
@@ -1171,6 +1224,13 @@
   let avoidCross = false;
   let selectedCategory = '전체';
   let filtersRestored = false;
+  let expandedGroups = new Set();
+
+  function toggleGroup(label) {
+    if (expandedGroups.has(label)) expandedGroups.delete(label);
+    else expandedGroups.add(label);
+    render();
+  }
 
   // ===== localStorage: 필터 저장/복원 =====
   const STORAGE_KEY = 'alfs-filters-v1';
@@ -1201,18 +1261,33 @@
 
   function render() {
     const grid = document.getElementById('allergenGrid');
-    grid.innerHTML = ALLERGEN_GROUPS.map(group => `
-      <div class="allergen-group">
-        <div class="allergen-group-label">${group.label}</div>
-        <div class="allergen-chips">
-          ${group.items.map(a => `
-            <div class="allergen-chip ${selectedAllergens.has(a)?'active':''}" onclick="toggleAllergen('${a}')">
-              ${selectedAllergens.has(a)?'✓':'+'} ${a}
+    grid.innerHTML = ALLERGEN_GROUPS.map(group => {
+      const selectedInGroup = group.items.filter(a => selectedAllergens.has(a)).length;
+      const hasSelected = selectedInGroup > 0;
+      const isExpanded = expandedGroups.has(group.label) || hasSelected;
+      return `
+        <div class="allergen-group">
+          <div class="allergen-group-header ${isExpanded?'expanded':''} ${hasSelected?'has-selected':''}"
+               onclick="toggleGroup('${group.label}')">
+            <div class="allergen-group-header-left">
+              <span class="allergen-group-label">${group.label}</span>
+              <span class="allergen-group-count">(${group.items.length})</span>
+              ${hasSelected ? `<span class="allergen-group-selected">${selectedInGroup}개 선택</span>` : ''}
             </div>
-          `).join('')}
+            <span class="allergen-group-toggle">▼</span>
+          </div>
+          <div class="allergen-chips-wrap ${isExpanded?'expanded':''}">
+            <div class="allergen-chips">
+              ${group.items.map(a => `
+                <div class="allergen-chip ${selectedAllergens.has(a)?'active':''}" onclick="event.stopPropagation(); toggleAllergen('${a}')">
+                  ${selectedAllergens.has(a)?'✓':'+'} ${a}
+                </div>
+              `).join('')}
+            </div>
+          </div>
         </div>
-      </div>
-    `).join('');
+      `;
+    }).join('');
 
     const tabs = document.getElementById('categoryTabs');
     tabs.innerHTML = CATEGORIES.map(c => `
