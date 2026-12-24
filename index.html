@@ -77,6 +77,7 @@
     font-size: 15px;
     font-weight: 500;
     transition: color 0.2s;
+    white-space: nowrap;
   }
   .nav-links a:hover { color: var(--primary); }
 
@@ -474,27 +475,76 @@
     line-height: 1.8;
   }
 
+  /* ==========================================
+     TABLET (768px 이하)
+     ========================================== */
   @media (max-width: 768px) {
+    .container { padding: 0 16px; }
     .hero { padding: 60px 0 40px; }
     .hero h1 { font-size: 36px; }
     .hero p.lead { font-size: 16px; }
     .section-title { font-size: 26px; }
     section { padding: 60px 0; }
+    nav .container { padding-top: 12px; padding-bottom: 12px; }
+    .logo { font-size: 28px; }
     .nav-links { gap: 16px; }
     .nav-links a { font-size: 13px; }
+    .logo-sub { display: none; }
     .steps { grid-template-columns: 1fr; }
-    .products { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .products { grid-template-columns: repeat(2, 1fr); gap: 14px; }
     .footer-content { grid-template-columns: 1fr; gap: 24px; }
     .filter-box { padding: 20px; }
-    .card-img { height: 140px; font-size: 56px; }
-    .logo-sub { display: none; }
+    .allergen-chip { padding: 7px 12px; font-size: 12px; }
+    .category-tab { padding: 6px 14px; font-size: 13px; }
+    .card-img { height: 150px; font-size: 56px; }
+    .card-body { padding: 14px; }
+    .card-name { font-size: 15px; margin-bottom: 8px; }
+    .card-desc { font-size: 12px; min-height: 36px; margin-bottom: 10px; }
+    .card-brand { font-size: 11px; }
+    .badge { font-size: 11px; padding: 4px 10px; }
     .story-content p { font-size: 15px; }
     .story-content .highlight { font-size: 18px; }
-    .logo { font-size: 32px; }
   }
+  /* ==========================================
+     MOBILE (480px 이하)
+     — 상품 2열 유지, 칩/카드 모두 작게
+     ========================================== */
   @media (max-width: 480px) {
-    .products { grid-template-columns: 1fr; }
-    .hero h1 { font-size: 30px; }
+    .container { padding: 0 14px; }
+    nav .container {
+      flex-direction: column;
+      gap: 6px;
+      align-items: center;
+    }
+    .logo { font-size: 30px; }
+    .nav-links { gap: 14px; }
+    .nav-links a { font-size: 12px; }
+    .hero { padding: 40px 0 32px; }
+    .hero h1 { font-size: 26px; letter-spacing: -0.8px; }
+    .hero p.lead { font-size: 14px; }
+    .btn { padding: 12px 24px; font-size: 14px; }
+    .section-title { font-size: 22px; }
+    .section-sub { font-size: 14px; margin-bottom: 32px; }
+    section { padding: 48px 0; }
+    .filter-box { padding: 16px; border-radius: 16px; }
+    .filter-label { font-size: 13px; }
+    .allergen-group-label { font-size: 10px; margin-bottom: 8px; }
+    .allergen-chip { padding: 5px 10px; font-size: 11px; gap: 3px; border-radius: 16px; border-width: 1px; }
+    .allergen-chips { gap: 5px; }
+    .allergen-grid { gap: 14px; margin-bottom: 20px; }
+    .toggle-label { font-size: 12px; }
+    .result-count { font-size: 12px; }
+    .result-count strong { font-size: 16px; }
+    .category-tab { padding: 5px 11px; font-size: 11px; }
+    .categories { gap: 5px; margin-bottom: 18px; }
+    .products { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .card { border-radius: 12px; }
+    .card-img { height: 110px; font-size: 40px; }
+    .card-body { padding: 10px; }
+    .card-brand { font-size: 10px; }
+    .card-name { font-size: 13px; margin-bottom: 6px; letter-spacing: -0.2px; }
+    .card-desc { font-size: 10px; min-height: 28px; margin-bottom: 8px; line-height: 1.4; }
+    .badge { font-size: 10px; padding: 3px 8px; }
   }
 </style>
 </head>
@@ -612,8 +662,9 @@
       </div>
       <div>
         <h4>문의</h4>
-        <p>제품 추가 요청</p>
-        <p>정보 수정 제보</p>
+        <p><a href="mailto:alfs.co.kr@gmail.com?subject=[알프스]%20제품%20추가%20요청">제품 추가 요청</a></p>
+        <p><a href="mailto:alfs.co.kr@gmail.com?subject=[알프스]%20정보%20수정%20제보">정보 수정 제보</a></p>
+        <p style="margin-top:10px; font-size:12px; opacity:0.75;">alfs.co.kr@gmail.com</p>
       </div>
     </div>
     <div class="copyright">
@@ -625,21 +676,21 @@
 <script>
   const ALLERGEN_GROUPS = [
     { label: "유제품·계란",
-      items: ['우유','카제인','유청','계란'] },
+      items: ['우유','카제인','유청','요거트','염소유','치즈','계란 흰자','계란 노른자'] },
     { label: "곡물·탄수화물",
-      items: ['밀','메밀','보리','호밀','귀리','옥수수','쌀','효모'] },
+      items: ['밀','글루텐','글리아딘','보리','호밀','귀리','메밀','옥수수','쌀','기장','수수','효모','맥아'] },
     { label: "콩·견과·씨앗",
-      items: ['대두','땅콩','호두','잣','아몬드','캐슈넛','참깨','해바라기씨'] },
-    { label: "과일",
-      items: ['복숭아','토마토','사과','바나나','포도','감귤류','딸기','키위','파인애플'] },
-    { label: "채소·향신료",
-      items: ['양파','마늘','당근','감자','생강','겨자'] },
+      items: ['대두','완두콩','강낭콩','녹두','땅콩','호두','아몬드','잣','캐슈넛','피스타치오','헤이즐넛','참깨','해바라기씨','아마씨'] },
     { label: "육류",
-      items: ['돼지고기','닭고기','쇠고기'] },
+      items: ['쇠고기','돼지고기','닭고기','양고기','오리고기','칠면조'] },
     { label: "해산물",
-      items: ['게','새우','오징어','조개류','홍합','전복','굴','고등어','참치','연어'] },
+      items: ['게','새우','랍스터','오징어','조개류','홍합','전복','굴','바지락','고등어','참치','연어','대구','가자미','멸치','명태'] },
+    { label: "과일",
+      items: ['사과','배','바나나','딸기','포도','오렌지','레몬','복숭아','체리','키위','파인애플','망고','수박','토마토'] },
+    { label: "채소·향신료",
+      items: ['양파','마늘','생강','당근','감자','고구마','피망','양배추','브로콜리','셀러리','버섯','겨자'] },
     { label: "기타",
-      items: ['아황산류','카카오','커피','녹차','홍차','꿀','MSG'] }
+      items: ['아황산류','카카오','커피','녹차','홍차','꿀','바닐라','MSG'] }
   ];
 
   const PRODUCTS = [
@@ -661,27 +712,27 @@
       desc:"밀가루 無 · 쌀 93% · 감자전분" },
     { id:3, name:"쌀부침가루", searchName:"농협 쌀부침가루", brand:"농협식품", category:"가루·분말", emoji:"🫥",
       ingredients:"농협 쌀가루(쌀 100%/국산), 감자전분(국산), 구운소금(천일염), 마늘분말(국산), 양파분말(국산), 단호박분말(국산), 생강분말(국산)",
-      allergens:["쌀","마늘","양파","생강"], crossContamination:["계란","우유","메밀","땅콩","대두","밀","고등어","게","새우","돼지고기","복숭아","토마토","아황산류","호두","닭고기","쇠고기","오징어","조개류","잣"],
+      allergens:["쌀","마늘","양파","생강"], crossContamination:["계란 흰자","계란 노른자","우유","메밀","땅콩","대두","밀","글루텐","고등어","게","새우","돼지고기","복숭아","토마토","아황산류","호두","닭고기","쇠고기","오징어","조개류","잣"],
       desc:"국산 쌀 100% · 밀가루·글루텐 無" },
     { id:4, name:"그린바나나 베이킹믹스", searchName:"그린바나나 베이킹믹스", brand:"Protego (프로테고)", category:"가루·분말", emoji:"🍌",
       ingredients:"그린바나나가루(필리핀), 아몬드가루(미국), 사탕수수원당(모리셔스), 베이킹파우더(탄산수소나트륨, 산성피로인산나트륨, 전분, 제일인산칼슘)",
-      allergens:["바나나","아몬드"], crossContamination:["밀","우유","쇠고기"],
+      allergens:["바나나","아몬드"], crossContamination:["밀","글루텐","우유","쇠고기"],
       desc:"글루텐프리 · NON-GMO · 밀·우유·계란·대두 無" },
     { id:5, name:"아몬드브리즈 오리지널", searchName:"매일유업 아몬드브리즈 오리지널", brand:"매일유업", category:"음료·대체유", emoji:"🥛",
       ingredients:"아몬드액 95%(아몬드고형분 2.1% 이상, 미국 캘리포니아산), 설탕, 정제수, 식염(국산), 영양강화제3종, 산도조절제, 유화제, 젤란검, 향료",
-      allergens:["아몬드"], crossContamination:["우유","대두","땅콩","밀","계란","토마토","복숭아","호두","닭고기"],
+      allergens:["아몬드"], crossContamination:["우유","대두","땅콩","밀","글루텐","계란 흰자","계란 노른자","토마토","복숭아","호두","닭고기"],
       desc:"우유 대체 · 캘리포니아산 아몬드 95%" },
     { id:6, name:"Sheese 마일드 체다 스타일", searchName:"Sheese 비건치즈 체다", brand:"Bute Island Foods · 영국", category:"음료·대체유", emoji:"🧀",
       ingredients:"정제수, 코코넛오일, 감자전분, 변성 옥수수전분, 효모추출물, 저나트륨 소금, 카라기난, 향료, 인산칼슘, 염화칼슘, 착색료(카로틴)",
-      allergens:["옥수수","효모"], crossContamination:["귀리"],
-      desc:"우유 無 · 비건 · 글루텐프리 치즈 대체" },
+      allergens:["옥수수","효모"], crossContamination:["귀리","글루텐"],
+      desc:"우유 無 · 비건 · 글루텐프리 치즈 대체 (교차오염 주의)" },
     { id:7, name:"비건 마요네즈", searchName:"하인즈 비건 마요네즈", brand:"Heinz (하인즈)", category:"소스·드레싱", emoji:"🫙",
       ingredients:"정제수, 식물성 유지(유채유), 식초, 변성 옥수수전분, 설탕, 소금, 농축 레몬즙, 천연향료, 산화방지제",
-      allergens:["옥수수"], crossContamination:[],
+      allergens:["옥수수","레몬"], crossContamination:[],
       desc:"계란 無 · 글루텐프리 · 100% 식물성" },
-    { id:8, name:"유기농 옐로우 머스타드", searchName:"수지스 유기농 옐로우 머스타드", imageUrl:"https://product-image.kurly.com/hdims/resize/%5E%3E720x%3E936/cropcenter/720x936/quality/85/src/product/image/2a4f73be-5d8e-4100-b370-f04bc9990146.jpg", brand:"Suzie's · 미국", category:"소스·드레싱", emoji:"🌭",
+    { id:8, name:"유기농 옐로우 머스타드", searchName:"수지스 유기농 옐로우 머스타드", brand:"Suzie's · 미국", category:"소스·드레싱", emoji:"🌭",
       ingredients:"유기농화이트증류식초(포도) 43.2%, 정제수, 유기농 겨자씨 15%, 소금, 유기농 강황 1.5%, 유기농 파프리카 1%, 유기농 향신료 0.7%, 유기농 마늘 0.1%",
-      allergens:["겨자","포도","마늘"], crossContamination:["대두","계란","아황산류"],
+      allergens:["겨자","포도","마늘"], crossContamination:["대두","계란 흰자","계란 노른자","아황산류"],
       desc:"유기농 · 글루텐프리 · 우유·밀 無" },
     { id:9, name:"쌀 사브레 초코칩", searchName:"빵어니스타 쌀 사브레 초코칩", brand:"빵어니스타", category:"빵·베이커리", emoji:"🍪",
       ingredients:"국내산 쌀가루, 코코넛슈거, 식물성 유지, 다크 초코칩(카카오매스, 쌀시럽, 코코아버터, 쌀가루, 레시틴), 소금",
@@ -689,35 +740,27 @@
       desc:"밀가루 無 · 식물성 재료 · 국내산 쌀가루" },
     { id:10, name:"사또밥", searchName:"삼양 사또밥", brand:"삼양식품", category:"과자·간식", emoji:"🍿",
       ingredients:"옥수수분말(옥수수 외국산), 정제팔유(말레이시아산), 설탕, 해바라기유, 양파분, 두번구운천일염, 향료제제, 혼합제제, 가공유지, 혼합제제(탄산수소나트륨, 황산알루미늄암모늄, 옥수수전분, 제일인산칼슘), 녹차풍미유",
-      allergens:["옥수수","양파"], crossContamination:["대두","밀","우유","계란","메밀","땅콩","고등어","게","새우","돼지고기","복숭아","토마토","아황산류","호두","닭고기","쇠고기","오징어","조개류","잣"],
+      allergens:["옥수수","양파","녹차"], crossContamination:["대두","밀","글루텐","우유","계란 흰자","계란 노른자","메밀","땅콩","고등어","게","새우","돼지고기","복숭아","토마토","아황산류","호두","닭고기","쇠고기","오징어","조개류","잣"],
       desc:"옥수수 베이스 · 밀·우유·계란 無" },
     { id:11, name:"쌀로칩 들기름 김맛", searchName:"쌀로칩 들기름김맛", brand:"롯데웰푸드", category:"과자·간식", emoji:"🍘",
       ingredients:"미분(쌀 외국산), 혼합식용유(팔올레인유, 해바라기유, 올레오레진로즈메리), 들기름김맛시즈닝(들기름, 김가루, 정제소금), 변성전분, 감자전분, 설탕, 팔올레인유, 트레할로스, 분말셀룰로스, 정제소금, 복합조미식품, 곡류가공품, 비타민C, 비타민E (대두 함유)",
-      allergens:["쌀","대두"], crossContamination:["계란","우유","메밀","땅콩","밀","고등어","게","새우","돼지고기","복숭아","토마토","호두","닭고기","쇠고기","오징어","조개류","잣"],
+      allergens:["쌀","대두"], crossContamination:["계란 흰자","계란 노른자","우유","메밀","땅콩","밀","글루텐","고등어","게","새우","돼지고기","복숭아","토마토","호두","닭고기","쇠고기","오징어","조개류","잣"],
       desc:"쌀 베이스 · 들기름·김 풍미 · ⚠️ 대두 함유" },
     { id:12, name:"코코팝스", searchName:"켈로그 코코팝스", brand:"켈로그", category:"과자·간식", emoji:"🥣",
       ingredients:"뻐로드라이스(쌀 외국산, 설탕, 정제소금, 맥아엑기스, 비타민B2/B6/A/엽산 등), 설탕, 코코아분말(말레이시아산), 혼합제제(비타민C, L-아스코르브산나트륨, 바이오틴, 비타민D3), 글리세린 (대두 함유)",
-      allergens:["쌀","카카오","대두"], crossContamination:[],
-      desc:"쌀 베이스 · 밀 無 · ⚠️ 대두 함유 (한국판 기준)" },
+      allergens:["쌀","카카오","대두","맥아","보리","글루텐"], crossContamination:[],
+      desc:"쌀 베이스 · 밀 無 · ⚠️ 보리 맥아 함유 (글루텐 있음) · 대두 함유" },
     { id:13, name:"주부9단 프랑크 소시지", searchName:"목우촌 주부9단 프랑크 소시지", brand:"목우촌", category:"가공육", emoji:"🌭",
       ingredients:"국내산 돼지고기 93.9%, 정제수, 식염, 혼합제제, 향신료, 아질산나트륨",
       allergens:["돼지고기"], crossContamination:[],
       desc:"국내산 돼지고기 93.9%" },
-    { id:14, name:"순쌀 떡국떡 (예시)", brand:"알프스마켓(샘플)", category:"면·떡류", emoji:"🥮",
-      ingredients:"멥쌀(국내산) 100%",
-      allergens:["쌀"], crossContamination:[],
-      desc:"쌀 100% · 밀가루·우유·계란 無" },
-    { id:15, name:"코코넛 밀크 (예시)", brand:"산들바람(샘플)", category:"음료·대체유", emoji:"🥥",
-      ingredients:"코코넛 농축액(60%), 정제수",
-      allergens:[], crossContamination:[],
-      desc:"우유 대체 · 100% 식물성" },
     { id:18, name:"현미 쌀소면", brand:"샘표식품", category:"면·떡류", emoji:"🍜", searchName:"샘표 현미 쌀소면",
       ingredients:"현미가루, 감자전분, 정제소금 (실제 봉지 확인 권장)",
-      allergens:["쌀"], crossContamination:["밀"],
+      allergens:["쌀"], crossContamination:["밀","글루텐"],
       desc:"밀가루 無 · 현미 베이스" },
     { id:19, name:"쌀튀김가루", brand:"농협식품", category:"가루·분말", emoji:"🍤", searchName:"농협 쌀튀김가루",
       ingredients:"쌀가루 100%, 소금, 마늘분말, 양파분말, 단호박분말, 생강분말",
-      allergens:["쌀","마늘","양파","생강"], crossContamination:["계란","우유","메밀","땅콩","대두","밀","고등어","게","새우","돼지고기","복숭아","토마토","아황산류","호두","닭고기","쇠고기","오징어","조개류","잣"],
+      allergens:["쌀","마늘","양파","생강"], crossContamination:["계란 흰자","계란 노른자","우유","메밀","땅콩","대두","밀","글루텐","고등어","게","새우","돼지고기","복숭아","토마토","아황산류","호두","닭고기","쇠고기","오징어","조개류","잣"],
       desc:"국산 쌀 100% · 밀가루·글루텐 無 · 튀김용" },
   ];
 
@@ -851,7 +894,7 @@
             <a href="https://search.shopping.naver.com/search/all?query=${q}" target="_blank" rel="noopener noreferrer" class="purchase-link">네이버쇼핑에서 찾기</a>
             <a href="https://www.kurly.com/search?sword=${q}" target="_blank" rel="noopener noreferrer" class="purchase-link">마켓컬리에서 찾기</a>
           </div>
-          <p class="affiliate-notice">ℹ️ 구매 링크는 각 쇼핑몰의 검색 페이지로 연결됩니다. 알프스는 현재 어떤 쇼핑몰과도 제휴 관계없으며, 수수료를 받지 않습니다.</p>
+          <p class="affiliate-notice">ℹ️ 구매 링크는 각 쇼핑몰의 검색 페이지로 연결됩니다. 알프스는 현재 어떤 쇼핑몰과도 제휴 관계가 없으며, 수수료를 받지 않습니다.</p>
         </div>
         <div class="disclaimer">
           ⚠️ 알프스는 제품 정보를 소개할 뿐 알러지 안전을 보장하지 않습니다. 알러지가 심한 분은 반드시 전문의와 상담 후 섭취하시고, 구매 전 실제 제품의 성분표를 다시 한번 확인해주세요. 제조사는 사전 고지 없이 성분을 변경할 수 있습니다.
